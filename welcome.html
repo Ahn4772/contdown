@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>채호씨 출근 환영을 위한 카운터</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0078ff, #00c6ff);
+      color: white;
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    h1 { font-size: 2em; margin-bottom: 20px; }
+    #countdown {
+      font-size: 3em;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 20px 40px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>채호씨 출근 환영을 위한 카운터</h1>
+  <div id="countdown">00:00:00</div>
+
+  <script>
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date();
+      target.setDate(now.getDate() + 1);
+      target.setHours(8, 0, 0, 0); // 내일 오전 8시
+
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "시간이 되었습니다!";
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").textContent =
+        `${hours.toString().padStart(2, '0')}:` +
+        `${minutes.toString().padStart(2, '0')}:` +
+        `${seconds.toString().padStart(2, '0')}`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
